@@ -106,18 +106,27 @@ public class BSTree implements BSTreeADT, Serializable
         return height;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int size()
     {
         return size;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean isEmpty()
     {
         return size == 0;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void clear()
     {
@@ -125,12 +134,18 @@ public class BSTree implements BSTreeADT, Serializable
         size = 0;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean contains( String entry ) throws NullPointerException
     {
         return search( entry ) != null;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public BSTreeNode search( String entry ) throws NullPointerException
     {
@@ -152,6 +167,9 @@ public class BSTree implements BSTreeADT, Serializable
         return null;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean add( String newEntry ) throws NullPointerException
     {
@@ -200,6 +218,9 @@ public class BSTree implements BSTreeADT, Serializable
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public BSTreeNode findMin()
     {
@@ -216,6 +237,9 @@ public class BSTree implements BSTreeADT, Serializable
         return current;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public BSTreeNode findMax()
     {
@@ -233,6 +257,7 @@ public class BSTree implements BSTreeADT, Serializable
     }
 
     /**
+     * {@inheritDoc}
      * <p>
      * The smallest node has no left child, so its right subtree (if any) takes
      * its place. The returned node is removed from the tree.
@@ -269,6 +294,7 @@ public class BSTree implements BSTreeADT, Serializable
     }
 
     /**
+     * {@inheritDoc}
      * <p>
      * The largest node has no right child, so its left subtree (if any) takes
      * its place. The returned node is removed from the tree.
@@ -303,19 +329,28 @@ public class BSTree implements BSTreeADT, Serializable
         size--;
         return removed;
     }
-
+    
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Iterator inorderIterator()
     {
         return new InorderIterator(root);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Iterator preorderIterator()
     {
         return new PreorderIterator(root);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Iterator postorderIterator()
     {
