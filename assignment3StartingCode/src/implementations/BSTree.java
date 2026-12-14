@@ -2,8 +2,6 @@ package implementations;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.NoSuchElementException;
-import java.util.Stack;
 
 import utilities.BSTreeADT;
 import utilities.Iterator;
@@ -309,133 +307,19 @@ public class BSTree implements BSTreeADT, Serializable
     @Override
     public Iterator inorderIterator()
     {
-        // TODO: replace with Sebastian's InorderIterator
-        return new TempIterator( collect( 0 ) );
+        return new InorderIterator(root);
     }
 
+    @Override
     public Iterator preorderIterator()
     {
-        // TODO: replace with Sebastian's PreorderIterator
-        return new TempIterator( collect( 1 ) );
+        return new PreorderIterator(root);
     }
 
     @Override
     public Iterator postorderIterator()
     {
-        // TODO: replace with Sebastian's PostorderIterator
-        return new TempIterator( collect( 2 ) );
+        return new PostorderIterator(root);
     }
-
-    // -----------------------------------------------------------------------
-    // TEMPORARY placeholder – will be replaced with Sebastian's iterator code
-    // -----------------------------------------------------------------------
-
-    /**
-     * Collects the elements in the requested order (0 = in-order,
-     * 1 = pre-order, 2 = post-order).
-     *
-     * @param order the traversal order
-     * @return a new list holding the elements in that order
-     */
-    private ArrayList<String> collect( int order )
-    {
-        ArrayList<String> result = new ArrayList<String>();
-        if ( root == null )
-        {
-            return result;
-        }
-
-        if ( order == 1 )
-        {
-            Stack<BSTreeNode> stack = new Stack<BSTreeNode>();
-            stack.push( root );
-            while ( !stack.isEmpty() )
-            {
-                BSTreeNode node = stack.pop();
-                result.add( node.getElement() );
-                if ( node.getRight() != null )
-                {
-                    stack.push( node.getRight() );
-                }
-                if ( node.getLeft() != null )
-                {
-                    stack.push( node.getLeft() );
-                }
-            }
-        }
-        else if ( order == 0 )
-        {
-            Stack<BSTreeNode> stack = new Stack<BSTreeNode>();
-            BSTreeNode current = root;
-            while ( current != null || !stack.isEmpty() )
-            {
-                while ( current != null )
-                {
-                    stack.push( current );
-                    current = current.getLeft();
-                }
-                current = stack.pop();
-                result.add( current.getElement() );
-                current = current.getRight();
-            }
-        }
-        else
-        {
-            // Reverse of "root, right, left" is "left, right, root".
-            Stack<BSTreeNode> stack = new Stack<BSTreeNode>();
-            stack.push( root );
-            while ( !stack.isEmpty() )
-            {
-                BSTreeNode node = stack.pop();
-                result.add( 0, node.getElement() );
-                if ( node.getLeft() != null )
-                {
-                    stack.push( node.getLeft() );
-                }
-                if ( node.getRight() != null )
-                {
-                    stack.push( node.getRight() );
-                }
-            }
-        }
-        return result;
-    }
-
-    /**
-     * Temporary iterator over a private snapshot of the elements.
-     */
-    private static class TempIterator implements Iterator
-    {
-        /** The snapshot of the elements. */
-        private final ArrayList<String> items;
-
-        /** The position of the next element. */
-        private int position = 0;
-
-        /**
-         * Creates the iterator.
-         *
-         * @param items the snapshot to walk through
-         */
-        TempIterator( ArrayList<String> items )
-        {
-            this.items = items;
-        }
-
-        @Override
-        public boolean hasNext()
-        {
-            return position < items.size();
-        }
-
-        @Override
-        public String next() throws NoSuchElementException
-        {
-            if ( !hasNext() )
-            {
-                throw new NoSuchElementException( "No more elements." );
-            }
-            return items.get( position++ );
-        }
-    }
+    
 }
