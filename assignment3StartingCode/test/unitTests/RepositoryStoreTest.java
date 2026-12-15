@@ -48,7 +48,10 @@ public class RepositoryStoreTest
         assertTrue(directory.toFile().delete());
     }
 
-    /** Checks missing repositories create empty trees without writing files */
+    /**
+     * Checks missing repositories create empty trees without writing files
+     * @throws Exception if test setup or file access fails
+     */
     @Test
     public void missingRepositoryStartsEmpty() throws Exception
     {
@@ -56,7 +59,10 @@ public class RepositoryStoreTest
         assertFalse(Files.exists(repository));
     }
 
-    /** Checks empty trees survive serialization */
+    /**
+     * Checks empty trees survive serialization
+     * @throws Exception if test setup or file access fails
+     */
     @Test
     public void emptyTreeRoundTrip() throws Exception
     {
@@ -64,7 +70,10 @@ public class RepositoryStoreTest
         assertTrue(store.load(repository).isEmpty());
     }
 
-    /** Checks tree shape and occurrence metadata survive serialization */
+    /**
+     * Checks tree shape and occurrence metadata survive serialization
+     * @throws Exception if test setup or file access fails
+     */
     @Test
     public void treeAndMetadataRoundTrip() throws Exception
     {
@@ -83,7 +92,10 @@ public class RepositoryStoreTest
         assertNotSame(tree, restored);
     }
 
-    /** Checks scanning after a reload preserves earlier files */
+    /**
+     * Checks scanning after a reload preserves earlier files
+     * @throws Exception if test setup or file access fails
+     */
     @Test
     public void nextRunAddsToPreviousRecords() throws Exception
     {
@@ -103,7 +115,10 @@ public class RepositoryStoreTest
         assertTrue(restored.contains("XYZ-0002"));
     }
 
-    /** Checks corrupt files are reported and left unchanged */
+    /**
+     * Checks corrupt files are reported and left unchanged
+     * @throws Exception if test setup or file access fails
+     */
     @Test
     public void corruptRepositoryIsPreserved() throws Exception
     {
@@ -113,7 +128,10 @@ public class RepositoryStoreTest
         assertArrayEquals(original, Files.readAllBytes(repository));
     }
 
-    /** Checks empty files are not treated as missing repositories */
+    /**
+     * Checks empty files are not treated as missing repositories
+     * @throws Exception if test setup or file access fails
+     */
     @Test(expected = IOException.class)
     public void emptyRepositoryIsReported() throws Exception
     {
@@ -121,7 +139,10 @@ public class RepositoryStoreTest
         store.load(repository);
     }
 
-    /** Checks serialized values of the wrong type are rejected */
+    /**
+     * Checks serialized values of the wrong type are rejected
+     * @throws Exception if test setup or file access fails
+     */
     @Test(expected = InvalidObjectException.class)
     public void wrongObjectTypeIsRejected() throws Exception
     {
@@ -132,7 +153,10 @@ public class RepositoryStoreTest
         store.load(repository);
     }
 
-    /** Checks a serialized null is not accepted as a tree */
+    /**
+     * Checks a serialized null is not accepted as a tree
+     * @throws Exception if test setup or file access fails
+     */
     @Test(expected = InvalidObjectException.class)
     public void nullStoredObjectIsRejected() throws Exception
     {
@@ -143,7 +167,10 @@ public class RepositoryStoreTest
         store.load(repository);
     }
 
-    /** Checks failed serialization leaves the previous repository intact */
+    /**
+     * Checks failed serialization leaves the previous repository intact
+     * @throws Exception if test setup or file access fails
+     */
     @Test
     public void failedSavePreservesPreviousRepository() throws Exception
     {
@@ -157,7 +184,10 @@ public class RepositoryStoreTest
         assertEquals(1, directory.toFile().listFiles().length);
     }
 
-    /** Checks successful saves replace earlier repository contents */
+    /**
+     * Checks successful saves replace earlier repository contents
+     * @throws Exception if test setup or file access fails
+     */
     @Test
     public void successfulSaveReplacesPreviousTree() throws Exception
     {
@@ -172,7 +202,10 @@ public class RepositoryStoreTest
         assertEquals(1, directory.toFile().listFiles().length);
     }
 
-    /** Checks repository filenames can contain spaces */
+    /**
+     * Checks repository filenames can contain spaces
+     * @throws Exception if test setup or file access fails
+     */
     @Test
     public void repositoryPathCanContainSpaces() throws Exception
     {
@@ -181,35 +214,50 @@ public class RepositoryStoreTest
         assertTrue(store.load(spaced).isEmpty());
     }
 
-    /** Checks missing parent directories are reported */
+    /**
+     * Checks missing parent directories are reported
+     * @throws Exception if test setup or file access fails
+     */
     @Test(expected = IOException.class)
     public void missingParentIsReported() throws Exception
     {
         store.save(directory.resolve("missing/repository.ser"), new BSTree());
     }
 
-    /** Checks directories are rejected as repository input */
+    /**
+     * Checks directories are rejected as repository input
+     * @throws Exception if test setup or file access fails
+     */
     @Test(expected = IOException.class)
     public void directoryCannotBeLoaded() throws Exception
     {
         store.load(directory);
     }
 
-    /** Checks null load paths are rejected */
+    /**
+     * Checks null load paths are rejected
+     * @throws Exception if test setup or file access fails
+     */
     @Test(expected = NullPointerException.class)
     public void nullLoadPathIsRejected() throws Exception
     {
         store.load(null);
     }
 
-    /** Checks null save paths are rejected */
+    /**
+     * Checks null save paths are rejected
+     * @throws Exception if test setup or file access fails
+     */
     @Test(expected = NullPointerException.class)
     public void nullSavePathIsRejected() throws Exception
     {
         store.save(null, new BSTree());
     }
 
-    /** Checks null trees are rejected before creating files */
+    /**
+     * Checks null trees are rejected before creating files
+     * @throws Exception if test setup or file access fails
+     */
     @Test
     public void nullTreeDoesNotCreateRepository() throws Exception
     {

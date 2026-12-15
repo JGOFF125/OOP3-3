@@ -57,7 +57,10 @@ public class LogProcessorTest
         return Files.writeString(directory.resolve(name), text, StandardCharsets.UTF_8);
     }
 
-    /** Checks duplicate codes share a node and keep both locations */
+    /**
+     * Checks duplicate codes share a node and keep both locations
+     * @throws IOException if test setup or file access fails
+     */
     @Test
     public void repeatedCodeKeepsOriginalLines() throws IOException
     {
@@ -68,7 +71,10 @@ public class LogProcessorTest
         assertEquals(2, tree.search("ABC-0001").getFrequency());
     }
 
-    /** Checks skipped lines still count toward original line numbers */
+    /**
+     * Checks skipped lines still count toward original line numbers
+     * @throws IOException if test setup or file access fails
+     */
     @Test
     public void skippedLinesKeepTheirPositions() throws IOException
     {
@@ -77,7 +83,10 @@ public class LogProcessorTest
         assertArrayEquals(new int[] {4}, tree.search("ABC-0001").getLineNumbers(input.toString()));
     }
 
-    /** Checks codes later in the message are ignored */
+    /**
+     * Checks codes later in the message are ignored
+     * @throws IOException if test setup or file access fails
+     */
     @Test
     public void onlyFirstTokenIsUsed() throws IOException
     {
@@ -87,7 +96,10 @@ public class LogProcessorTest
         assertTrue(tree.contains("XYZ-1234"));
     }
 
-    /** Checks the numeric part has exactly four ASCII digits */
+    /**
+     * Checks the numeric part has exactly four ASCII digits
+     * @throws IOException if test setup or file access fails
+     */
     @Test
     public void malformedCodesAreSkipped() throws IOException
     {
@@ -97,7 +109,10 @@ public class LogProcessorTest
         assertTrue(tree.contains("ABC-0000"));
     }
 
-    /** Checks letter prefixes are preserved without forcing three letters */
+    /**
+     * Checks letter prefixes are preserved without forcing three letters
+     * @throws IOException if test setup or file access fails
+     */
     @Test
     public void letterPrefixesKeepTheirCase() throws IOException
     {
@@ -106,7 +121,10 @@ public class LogProcessorTest
         assertEquals(4, tree.size());
     }
 
-    /** Checks whitespace, Windows line endings, and a final line without newline */
+    /**
+     * Checks whitespace, Windows line endings, and a final line without newline
+     * @throws IOException if test setup or file access fails
+     */
     @Test
     public void whitespaceAndLineEndingsAreHandled() throws IOException
     {
@@ -115,7 +133,10 @@ public class LogProcessorTest
         assertArrayEquals(new int[] {3}, tree.search("XYZ-0002").getLineNumbers(input.toString()));
     }
 
-    /** Checks a UTF-8 byte order mark does not hide the first code */
+    /**
+     * Checks a UTF-8 byte order mark does not hide the first code
+     * @throws IOException if test setup or file access fails
+     */
     @Test
     public void firstLineByteOrderMarkIsSkipped() throws IOException
     {
@@ -123,7 +144,10 @@ public class LogProcessorTest
         assertTrue(tree.contains("ABC-0001"));
     }
 
-    /** Checks empty logs add nothing */
+    /**
+     * Checks empty logs add nothing
+     * @throws IOException if test setup or file access fails
+     */
     @Test
     public void emptyLogLeavesTreeAlone() throws IOException
     {
@@ -132,7 +156,10 @@ public class LogProcessorTest
         assertEquals(1, tree.size());
     }
 
-    /** Checks different files keep separate line lists */
+    /**
+     * Checks different files keep separate line lists
+     * @throws IOException if test setup or file access fails
+     */
     @Test
     public void multipleFilesKeepTheirOwnLocations() throws IOException
     {
@@ -146,7 +173,10 @@ public class LogProcessorTest
         assertEquals(2, tree.search("ABC-0001").getFrequency());
     }
 
-    /** Checks rescanning records new occurrences rather than losing them */
+    /**
+     * Checks rescanning records new occurrences rather than losing them
+     * @throws IOException if test setup or file access fails
+     */
     @Test
     public void rescanningAccumulatesOccurrences() throws IOException
     {
@@ -157,28 +187,40 @@ public class LogProcessorTest
         assertEquals(2, tree.search("ABC-0001").getFrequency());
     }
 
-    /** Checks a missing file is reported without adding codes */
+    /**
+     * Checks a missing file is reported without adding codes
+     * @throws IOException if test setup or file access fails
+     */
     @Test(expected = IOException.class)
     public void missingFileIsReported() throws IOException
     {
         processor.scan(directory.resolve("missing.txt"), tree);
     }
 
-    /** Checks a directory cannot be scanned as a log */
+    /**
+     * Checks a directory cannot be scanned as a log
+     * @throws IOException if test setup or file access fails
+     */
     @Test(expected = IOException.class)
     public void directoryInputIsReported() throws IOException
     {
         processor.scan(directory, tree);
     }
 
-    /** Checks null paths are rejected */
+    /**
+     * Checks null paths are rejected
+     * @throws IOException if test setup or file access fails
+     */
     @Test(expected = NullPointerException.class)
     public void nullPathIsRejected() throws IOException
     {
         processor.scan(null, tree);
     }
 
-    /** Checks null trees are rejected */
+    /**
+     * Checks null trees are rejected
+     * @throws IOException if test setup or file access fails
+     */
     @Test(expected = NullPointerException.class)
     public void nullTreeIsRejected() throws IOException
     {
